@@ -60,6 +60,7 @@
 					"additionalProperties": true,
 					"properties": {
 						"a": {
+							"default": "foo",
 							"type": "string"
 						},
 						"b": {

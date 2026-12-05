@@ -24,6 +24,7 @@ func TestCreateSchema(t *testing.T) {
 		"simple-types",
 		"complex-types",
 		"custom-validation",
+		"optional-defaults",
 		"ignore-variables",
 	}
 	for i := range testCases {
@@ -63,6 +64,7 @@ func TestCreateSchemaWithRootProperties(t *testing.T) {
 		"simple-types",
 		"complex-types",
 		"custom-validation",
+		"optional-defaults",
 		"ignore-variables",
 	}
 	for i := range testCases {

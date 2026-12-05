@@ -1,0 +1,178 @@
+{
+	"$id": "http://example.com/schema",
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"additionalProperties": true,
+	"properties": {
+		"cfg": {
+			"additionalProperties": true,
+			"properties": {
+				"flag": {
+					"default": true,
+					"type": "boolean"
+				},
+				"items": {
+					"default": [],
+					"items": {
+						"additionalProperties": true,
+						"properties": {
+							"id": {
+								"default": "none",
+								"type": "string"
+							}
+						},
+						"required": [],
+						"type": "object"
+					},
+					"type": "array"
+				},
+				"label": {
+					"default": "x",
+					"type": "string"
+				},
+				"list": {
+					"default": [
+						"a",
+						"b"
+					],
+					"items": {
+						"type": "string"
+					},
+					"type": "array"
+				},
+				"map": {
+					"additionalProperties": {
+						"type": "number"
+					},
+					"default": {
+						"k": 1
+					},
+					"type": "object"
+				},
+				"name": {
+					"type": "string"
+				},
+				"nested": {
+					"additionalProperties": true,
+					"default": {
+						"inner": 5
+					},
+					"properties": {
+						"inner": {
+							"default": 5,
+							"type": "number"
+						}
+					},
+					"required": [],
+					"type": "object"
+				},
+				"nothing": {
+					"type": "string"
+				},
+				"nulled": {
+					"type": "string"
+				},
+				"obj": {
+					"additionalProperties": true,
+					"default": {
+						"a": "v"
+					},
+					"properties": {
+						"a": {
+							"type": "string"
+						}
+					},
+					"required": [
+						"a"
+					],
+					"type": "object"
+				},
+				"pair": {
+					"default": [
+						{
+							"z": true
+						}
+					],
+					"items": [
+						{
+							"additionalProperties": true,
+							"properties": {
+								"z": {
+									"default": false,
+									"type": "boolean"
+								}
+							},
+							"required": [],
+							"type": "object"
+						}
+					],
+					"maxItems": 1,
+					"minItems": 1,
+					"type": "array"
+				},
+				"port": {
+					"default": 8080,
+					"type": "number"
+				},
+				"set": {
+					"default": [
+						1,
+						2
+					],
+					"items": {
+						"type": "number"
+					},
+					"type": "array",
+					"uniqueItems": true
+				},
+				"tuple": {
+					"default": [
+						"a",
+						1
+					],
+					"items": [
+						{
+							"type": "string"
+						},
+						{
+							"type": "number"
+						}
+					],
+					"maxItems": 2,
+					"minItems": 2,
+					"type": "array"
+				}
+			},
+			"required": [
+				"name"
+			],
+			"type": "object"
+		},
+		"nullable_cfg": {
+			"oneOf": [
+				{
+					"title": "null",
+					"type": "null"
+				},
+				{
+					"additionalProperties": true,
+					"properties": {
+						"n": {
+							"default": 3,
+							"type": "number"
+						}
+					},
+					"required": [],
+					"title": "object",
+					"type": "object"
+				}
+			],
+			"title": "nullable_cfg: Select a type"
+		}
+	},
+	"required": [
+		"cfg",
+		"nullable_cfg"
+	],
+	"title": "Example Schema",
+	"type": "object"
+}
