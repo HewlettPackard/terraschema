@@ -55,6 +55,7 @@
 			"description": "This is a very complicated object",
 			"properties": {
 				"a": {
+					"default": "foo",
 					"type": "string"
 				},
 				"b": {

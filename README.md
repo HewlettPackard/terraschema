@@ -262,21 +262,6 @@ The second phase is taking that type information and converting it to a JSON Sch
 
 Additionally, any nesting of these types is also valid, and will create a schema according to these rules.
 
----
-
-Issue: [Optional Type Attributes](https://developer.hashicorp.com/terraform/language/expressions/type-constraints#optional-object-type-attributes) are not fully supported by go-cty (as of v1.15.0), and the program will error if it encounters a type of the form
-
-```hcl
-type = optional(<TYPE>,<DEFAULT-VALUE>)
-```
-with the following error:
-
-```
-Invalid type specification; Optional attribute modifier expects only one argument: the attribute type.
-```
-
-Optional declarations of the form `optional(<TYPE>)` are supported.
-
 ### Custom Validation Rules
 
 A subset of common validation patterns have been implemented. If a validation rule is present and can't be converted to an existing rule, then the application will print a warning. The current list of valid validation rules for a variable with the name `name` is as follows:

@@ -1,0 +1,104 @@
+{
+	"cfg": {
+		"default": null,
+		"type": [
+			"object",
+			{
+				"flag": "bool",
+				"items": [
+					"list",
+					[
+						"object",
+						{
+							"id": "string"
+						},
+						[
+							"id"
+						]
+					]
+				],
+				"label": "string",
+				"list": [
+					"list",
+					"string"
+				],
+				"map": [
+					"map",
+					"number"
+				],
+				"name": "string",
+				"nested": [
+					"object",
+					{
+						"inner": "number"
+					},
+					[
+						"inner"
+					]
+				],
+				"nothing": "string",
+				"nulled": "string",
+				"obj": [
+					"object",
+					{
+						"a": "string"
+					}
+				],
+				"pair": [
+					"tuple",
+					[
+						[
+							"object",
+							{
+								"z": "bool"
+							},
+							[
+								"z"
+							]
+						]
+					]
+				],
+				"port": "number",
+				"set": [
+					"set",
+					"number"
+				],
+				"tuple": [
+					"tuple",
+					[
+						"string",
+						"number"
+					]
+				]
+			},
+			[
+				"flag",
+				"items",
+				"label",
+				"list",
+				"map",
+				"nested",
+				"nothing",
+				"nulled",
+				"obj",
+				"pair",
+				"port",
+				"set",
+				"tuple"
+			]
+		]
+	},
+	"nullable_cfg": {
+		"default": null,
+		"nullable": true,
+		"type": [
+			"object",
+			{
+				"n": "number"
+			},
+			[
+				"n"
+			]
+		]
+	}
+}
