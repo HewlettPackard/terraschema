@@ -76,7 +76,7 @@ func CreateSchema(path string, options CreateSchemaOptions) (map[string]any, err
 
 //nolint:cyclop
 func createNode(name string, v model.TranslatedVariable, options CreateSchemaOptions) (map[string]any, error) {
-	tc, err := reader.GetTypeConstraint(v.Variable.Type)
+	tc, typeDefaults, err := reader.GetTypeConstraintWithDefaults(v.Variable.Type)
 	if err != nil {
 		return nil, fmt.Errorf("getting type constraint for %q: %w", name, err)
 	}
@@ -90,6 +90,10 @@ func createNode(name string, v model.TranslatedVariable, options CreateSchemaOpt
 
 	node, err := getNodeFromType(name, tc, nullableTranslatedValue, options)
 	if err != nil {
+		return nil, fmt.Errorf("%q: %w", name, err)
+	}
+
+	if err := applyOptionalDefaults(node, typeDefaults); err != nil {
 		return nil, fmt.Errorf("%q: %w", name, err)
 	}
 
