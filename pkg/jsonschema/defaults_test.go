@@ -2,50 +2,16 @@
 package jsonschema
 
 import (
-	"os"
-	"path/filepath"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/stretchr/testify/require"
 )
 
-const optionalDefaultsModule = `
-variable "cfg" {
-  type = object({
-    name    = string
-    flag    = optional(bool, true)
-    label   = optional(string, "x")
-    port    = optional(number, 8080)
-    list    = optional(list(string), ["a", "b"])
-    set     = optional(set(number), [1, 2])
-    tuple   = optional(tuple([string, number]), ["a", 1])
-    obj     = optional(object({ a = string }), { a = "v" })
-    map     = optional(map(number), { k = 1 })
-    nothing = optional(string)
-    nulled  = optional(string, null)
-    nested  = optional(object({
-      inner = optional(number, 5)
-    }), {})
-    items = optional(list(object({
-      id = optional(string, "none")
-    })), [])
-    pair = optional(tuple([object({ z = optional(bool, false) })]), [{ z = true }])
-  })
-}
-
-variable "nullable_cfg" {
-  type     = object({ n = optional(number, 3) })
-  nullable = true
-}
-`
-
 func TestOptionalAttributeDefaults(t *testing.T) {
 	t.Parallel()
-	dir := t.TempDir()
-	require.NoError(t, os.WriteFile(filepath.Join(dir, "variables.tf"), []byte(optionalDefaultsModule), 0o600))
 
-	result, err := CreateSchema(dir, CreateSchemaOptions{AllowAdditionalProperties: true})
+	result, err := CreateSchema("../../test/modules/optional-defaults", CreateSchemaOptions{AllowAdditionalProperties: true})
 	require.NoError(t, err)
 
 	props := result["properties"].(map[string]any)
