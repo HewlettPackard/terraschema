@@ -261,6 +261,7 @@ The second phase is taking that type information and converting it to a JSON Sch
 ```
 
 Additionally, any nesting of these types is also valid, and will create a schema according to these rules.
+
 ### Custom Validation Rules
 
 A subset of common validation patterns have been implemented. If a validation rule is present and can't be converted to an existing rule, then the application will print a warning. The current list of valid validation rules for a variable with the name `name` is as follows:
